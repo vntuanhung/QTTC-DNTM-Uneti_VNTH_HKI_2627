@@ -49,18 +49,18 @@ function ansText(q, d) {
 
 /* ---------------- Khung chung ---------------- */
 function setNav() {
-  var tabs = [['home', 'Ôn tập theo tuần'], ['theory', 'Ôn lý thuyết'], ['chapter', 'Ôn theo chương'], ['mix', 'Ôn tổng hợp'], ['history', 'Lịch sử làm bài'], ['rank', 'Bảng xếp hạng']];
+  var tabs = [['home', 'Ôn tập theo tuần'], ['theory', 'Ôn lý thuyết'], ['chapter', 'Ôn theo chương'], ['mix', 'Ôn tổng hợp'], ['slides', 'Slide bài giảng'], ['history', 'Lịch sử làm bài'], ['rank', 'Bảng xếp hạng']];
   if (ST.user.admin) { tabs.push(['admin', 'Quản trị']); }
-  $('#nav').innerHTML = tabs.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
+  $('#nav').innerHTML = tabs.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'slides' ? ' <span class="soon">Soon</span>' : '') + '</button>'; }).join('');
   $('#whoami').textContent = ST.user.name + ' · ' + ST.user.msv + ' · ' + ST.user.lop;
   $('#top').classList.remove('hidden');
 }
-$('#nav').addEventListener('click', function (e) { var t = e.target.getAttribute('data-t'); if (t) go(t); });
+$('#nav').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) go(b.getAttribute('data-t')); });
 $('#logout').addEventListener('click', function () { if (!ST.exam || confirm('Bài đang làm chưa lưu sẽ được giữ nháp trên máy này. Đăng xuất?')) logout(); });
 
 function go(tab) {
-  stopTimer(); ST.exam = null; ST.tab = tab; setNav(); showFoot(tab === 'home' || tab === 'theory' || tab === 'mix' || tab === 'chapter');
-  if (tab === 'home') renderHome(); else if (tab === 'theory') renderTheory(); else if (tab === 'mix') renderMix(); else if (tab === 'chapter') renderChapter(); else if (tab === 'history') renderHistory(); else if (tab === 'rank') renderRank(); else if (tab === 'admin') renderAdmin();
+  stopTimer(); ST.exam = null; ST.tab = tab; setNav(); showFoot(tab === 'home' || tab === 'theory' || tab === 'mix' || tab === 'chapter' || tab === 'slides');
+  if (tab === 'home') renderHome(); else if (tab === 'theory') renderTheory(); else if (tab === 'mix') renderMix(); else if (tab === 'chapter') renderChapter(); else if (tab === 'slides') renderSlides(); else if (tab === 'history') renderHistory(); else if (tab === 'rank') renderRank(); else if (tab === 'admin') renderAdmin();
   window.scrollTo(0, 0);
 }
 function logout(silent) {
@@ -334,6 +334,12 @@ function renderTheory() {
     }
     b.innerHTML = h;
   }).catch(function () { var b = $('#t_body'); if (b) b.innerHTML = '<div class="err">Không tải được theory.json</div>'; });
+}
+
+/* ---------------- Slide bài giảng (sắp ra mắt) ---------------- */
+function renderSlides() {
+  app.innerHTML = '<h1>Slide bài giảng</h1><div class="card center" style="padding:40px 20px"><div style="font-size:46px;line-height:1">📚</div><h2 style="margin:14px 0 6px">Coming soon</h2>' +
+    '<p class="mut" style="max-width:560px;margin:0 auto">Slide bài giảng các chương của học phần Quản trị tài chính trong DNTM sẽ sớm được cập nhật tại đây. Các bạn quay lại sau nhé!</p></div>';
 }
 
 /* ---------------- Ôn theo chương ---------------- */
