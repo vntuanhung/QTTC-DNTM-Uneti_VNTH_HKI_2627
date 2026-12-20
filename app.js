@@ -5,6 +5,7 @@ var CLASSES = ['DHTM18A4HN', 'DHTM18A1CL', 'DHTM18A1HN', 'DHTM18A3HN', 'DHLQ17A2
 var ST = { active: null, qmap: {}, user: null, token: null, bank: null, config: [], history: [], tab: 'home', exam: null, timer: null, busy: false };
 var $ = function (s) { return document.querySelector(s); };
 var app = $('#app');
+window.QT = { api: function (a, d) { return api(a, d); }, ST: ST, go: function (t) { go(t); }, logout: function () { logout(true); }, esc: function (s) { return esc(s); }, toast: function (m) { toast(m); }, fmtDate: function (d) { return fmtDate(d); }, cfg: function () { return CFG; } };
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function fmtNum(x, d) { if (x == null || isNaN(x)) return ''; return Number(x).toLocaleString('vi-VN', { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 2 : d }); }
@@ -49,7 +50,7 @@ function ansText(q, d) {
 
 /* ---------------- Khung chung ---------------- */
 function setNav() {
-  var tabs = [['home', 'Ôn tập theo tuần'], ['theory', 'Ôn lý thuyết'], ['chapter', 'Ôn theo chương'], ['mix', 'Ôn tổng hợp'], ['slides', 'Slide bài giảng'], ['history', 'Lịch sử làm bài'], ['rank', 'Bảng xếp hạng']];
+  var tabs = [['home', 'Ôn tập theo tuần'], ['theory', 'Ôn lý thuyết'], ['chapter', 'Ôn theo chương'], ['mix', 'Ôn tổng hợp'], ['test', 'Kiểm tra'], ['slides', 'Slide bài giảng'], ['history', 'Lịch sử làm bài'], ['rank', 'Bảng xếp hạng']];
   if (ST.user.admin) { tabs.push(['admin', 'Quản trị']); }
   $('#nav').innerHTML = tabs.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'slides' ? ' <span class="soon">Soon</span>' : '') + '</button>'; }).join('');
   $('#whoami').textContent = ST.user.name + ' · ' + ST.user.msv + ' · ' + ST.user.lop;
@@ -59,8 +60,8 @@ $('#nav').addEventListener('click', function (e) { var b = e.target.closest('[da
 $('#logout').addEventListener('click', function () { if (!ST.exam || confirm('Bài đang làm chưa lưu sẽ được giữ nháp trên máy này. Đăng xuất?')) logout(); });
 
 function go(tab) {
-  stopTimer(); ST.exam = null; ST.tab = tab; setNav(); showFoot(tab === 'home' || tab === 'theory' || tab === 'mix' || tab === 'chapter' || tab === 'slides');
-  if (tab === 'home') renderHome(); else if (tab === 'theory') renderTheory(); else if (tab === 'mix') renderMix(); else if (tab === 'chapter') renderChapter(); else if (tab === 'slides') renderSlides(); else if (tab === 'history') renderHistory(); else if (tab === 'rank') renderRank(); else if (tab === 'admin') renderAdmin();
+  stopTimer(); ST.exam = null; ST.tab = tab; setNav(); showFoot(tab === 'home' || tab === 'theory' || tab === 'mix' || tab === 'chapter' || tab === 'slides' || tab === 'test');
+  if (tab === 'home') renderHome(); else if (tab === 'theory') renderTheory(); else if (tab === 'mix') renderMix(); else if (tab === 'chapter') renderChapter(); else if (tab === 'slides') renderSlides(); else if (tab === 'test') { if (window.KT) window.KT.render(app); } else if (tab === 'history') renderHistory(); else if (tab === 'rank') renderRank(); else if (tab === 'admin') renderAdmin();
   window.scrollTo(0, 0);
 }
 function logout(silent) {
@@ -94,7 +95,7 @@ function renderLogin(msg) {
   app.onkeydown = function (e) { if (e.key === 'Enter' && $('#l_go')) doLogin(); };
 }
 function afterLogin() {
-  return refreshState().then(function () { ST.tab = 'home'; go('home'); });
+  return refreshState().then(function () { ST.tab = 'home'; go('home'); if (window.KT) window.KT.check(); });
 }
 function refreshState() {
   return api('state').then(function (j) { ST.active = j.active; ST.history = j.attempts; });

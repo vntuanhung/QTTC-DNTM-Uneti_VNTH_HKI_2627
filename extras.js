@@ -20,7 +20,7 @@
     '.vitem h3{margin:0 0 4px;font-size:15.5px}.vitem h3 span{font-weight:500;color:var(--mut,#56627a);font-size:14px}.vitem ul{margin:4px 0 0;padding-left:20px}.vitem li{margin:3px 0;font-size:14.5px}' +
     '.vtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(40,180,110,.16);color:#177245;vertical-align:2px}' +
     /* đầu trang: tên ứng dụng (trái) – tên sinh viên + nút Đăng xuất (phải) trên cùng một dòng; thanh menu dòng dưới */
-    '.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand who" "nav nav";align-items:center;row-gap:10px}' +
+    '.top:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand who" "nav nav";align-items:center;row-gap:10px}' +
     '.top .brand{grid-area:brand}.top nav#nav{grid-area:nav;justify-self:start}' +
     '.top .who{grid-area:who;display:flex;align-items:center;gap:10px;justify-self:end;font-size:13.5px;min-width:0}' +
     '.top #whoami{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;background:var(--field,rgba(255,255,255,.66));border:1px solid var(--glass-b,rgba(255,255,255,.75));color:var(--ink,#152033);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}' +
