@@ -187,8 +187,12 @@ function slideHtml(sl, n, N, d, dir) {
 function draw(dir) {
   var d = deckOf(st.w), data = st.data, N = data.slides.length; st.i = Math.max(0, Math.min(N - 1, st.i)); save();
   var stage = st.app.querySelector('.sl-stage'); if (!stage) return;
-  var old = stage.querySelector('.sl-page');
-  if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(function () { old.remove(); }, 340); }
+  // xoá mọi slide cũ (kể cả khi bấm chuyển nhanh liên tục) – chỉ giữ 1 slide đang hiện
+  stage.querySelectorAll('.sl-page').forEach(function (old) {
+    if (old.classList.contains('out')) { old.remove(); return; }
+    old.classList.remove('in'); old.classList.add('out'); old.style.pointerEvents = 'none';
+    setTimeout(function () { if (old.parentNode) old.remove(); }, 340);
+  });
   stage.insertAdjacentHTML('beforeend', slideHtml(data.slides[st.i], st.i + 1, N, d, dir));
   st.app.querySelector('.sl-num').textContent = 'Slide ' + (st.i + 1) + ' / ' + N;
   st.app.querySelector('.sl-prog i').style.width = ((st.i + 1) / N * 100) + '%';
