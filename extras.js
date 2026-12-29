@@ -1,8 +1,9 @@
-/* extras.js – v26.05: lịch sử phiên bản (pop-up) */
+/* extras.js – v26.07: lịch sử phiên bản (pop-up) */
 (function () {
   'use strict';
-  var CUR = { v: 'v26.06', d: '02/12/2026' };
+  var CUR = { v: 'v26.07', d: '29/12/2026' };
   var HIST = [
+    { v: 'v26.07', d: '29/12/2026', items: ['Bổ sung tính năng ôn tập.', 'Cập nhật giao diện website.'] },
     { v: 'v26.06', d: '02/12/2026', items: ['Cập nhật giao diện hệ thống.'] },
     { v: 'v26.05', d: '26/11/2026', items: ['Cập nhật nội dung bài tập mới: vẽ đồ thị chi phí sử dụng vốn cận biên (MCC).'] },
     { v: 'v26.04', d: '24/11/2026', items: ['Cập nhật giao diện website.', 'Cập nhật cơ chế ôn tập và làm bài mới.', 'Chỉnh sửa cơ chế trên hệ thống.'] },

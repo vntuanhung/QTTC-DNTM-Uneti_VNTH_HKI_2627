@@ -50,9 +50,9 @@ function ansText(q, d) {
 
 /* ---------------- Khung chung ---------------- */
 function setNav() {
-  var tabs = [['home', 'Ôn tập theo tuần'], ['theory', 'Ôn lý thuyết'], ['chapter', 'Ôn theo chương'], ['mix', 'Ôn tổng hợp'], ['test', 'Kiểm tra'], ['slides', 'Slide bài giảng'], ['history', 'Lịch sử làm bài'], ['rank', 'Bảng xếp hạng']];
+  var tabs = [['home', 'Ôn tập theo tuần'], ['theory', 'Ôn lý thuyết'], ['chapter', 'Ôn theo chương'], ['mix', 'Ôn tổng hợp'], ['on150', '150 bài ôn tập'], ['slides', 'Slide bài giảng'], ['history', 'Lịch sử làm bài'], ['rank', 'Bảng xếp hạng']];
   if (ST.user.admin) { tabs.push(['admin', 'Quản trị']); }
-  $('#nav').innerHTML = tabs.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'slides' ? ' <span class="soon">Soon</span>' : '') + '</button>'; }).join('');
+  $('#nav').innerHTML = tabs.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
   $('#whoami').textContent = ST.user.name + ' · ' + ST.user.msv + ' · ' + ST.user.lop;
   $('#top').classList.remove('hidden');
 }
@@ -60,8 +60,8 @@ $('#nav').addEventListener('click', function (e) { var b = e.target.closest('[da
 $('#logout').addEventListener('click', function () { if (!ST.exam || confirm('Bài đang làm chưa lưu sẽ được giữ nháp trên máy này. Đăng xuất?')) logout(); });
 
 function go(tab) {
-  stopTimer(); ST.exam = null; ST.tab = tab; setNav(); showFoot(tab === 'home' || tab === 'theory' || tab === 'mix' || tab === 'chapter' || tab === 'slides' || tab === 'test');
-  if (tab === 'home') renderHome(); else if (tab === 'theory') renderTheory(); else if (tab === 'mix') renderMix(); else if (tab === 'chapter') renderChapter(); else if (tab === 'slides') renderSlides(); else if (tab === 'test') { if (window.KT) window.KT.render(app); } else if (tab === 'history') renderHistory(); else if (tab === 'rank') renderRank(); else if (tab === 'admin') renderAdmin();
+  stopTimer(); ST.exam = null; ST.tab = tab; setNav(); showFoot(tab === 'home' || tab === 'theory' || tab === 'mix' || tab === 'chapter' || tab === 'slides' || tab === 'on150');
+  if (tab === 'home') renderHome(); else if (tab === 'theory') renderTheory(); else if (tab === 'mix') renderMix(); else if (tab === 'chapter') renderChapter(); else if (tab === 'slides') renderSlides(); else if (tab === 'on150') { if (window.ON150UI) window.ON150UI.render(app); } else if (tab === 'history') renderHistory(); else if (tab === 'rank') renderRank(); else if (tab === 'admin') renderAdmin();
   window.scrollTo(0, 0);
 }
 function logout(silent) {
@@ -95,7 +95,7 @@ function renderLogin(msg) {
   app.onkeydown = function (e) { if (e.key === 'Enter' && $('#l_go')) doLogin(); };
 }
 function afterLogin() {
-  return refreshState().then(function () { ST.tab = 'home'; go('home'); if (window.KT) window.KT.check(); });
+  return refreshState().then(function () { ST.tab = 'home'; go('home'); });
 }
 function refreshState() {
   return api('state').then(function (j) { ST.active = j.active; ST.history = j.attempts; });
@@ -337,10 +337,9 @@ function renderTheory() {
   }).catch(function () { var b = $('#t_body'); if (b) b.innerHTML = '<div class="err">Không tải được theory.json</div>'; });
 }
 
-/* ---------------- Slide bài giảng (sắp ra mắt) ---------------- */
+/* ---------------- Slide bài giảng (slides.js) ---------------- */
 function renderSlides() {
-  app.innerHTML = '<h1>Slide bài giảng</h1><div class="card center" style="padding:40px 20px"><div style="font-size:46px;line-height:1">📚</div><h2 style="margin:14px 0 6px">Coming soon</h2>' +
-    '<p class="mut" style="max-width:560px;margin:0 auto">Slide bài giảng các chương của học phần Quản trị tài chính trong DNTM sẽ sớm được cập nhật tại đây. Các bạn quay lại sau nhé!</p></div>';
+  if (window.SLIDES) window.SLIDES.render(app); else app.innerHTML = '<div class="card">Không tải được slide bài giảng.</div>';
 }
 
 /* ---------------- Ôn theo chương ---------------- */
